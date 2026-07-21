@@ -1,9 +1,31 @@
+<script setup lang="ts">
+const sidebarOpen = ref(false)
+</script>
+
 <template>
   <div class="site-shell">
     <SiteHeader />
-    <main class="site-main">
-      <slot />
-    </main>
+    <button
+      type="button"
+      class="sidebar-toggle"
+      :aria-expanded="sidebarOpen"
+      aria-controls="docs-sidebar"
+      @click="sidebarOpen = !sidebarOpen"
+    >
+      {{ sidebarOpen ? 'Close navigation' : 'Open navigation' }}
+    </button>
+    <div class="site-layout">
+      <aside
+        id="docs-sidebar"
+        class="site-sidebar"
+        :class="{ 'is-open': sidebarOpen }"
+      >
+        <SiteSidebar @navigate="sidebarOpen = false" />
+      </aside>
+      <main class="site-main">
+        <slot />
+      </main>
+    </div>
     <footer class="site-footer">
       <div class="site-footer__inner">
         <span>@b4moss/hyogen-md</span>

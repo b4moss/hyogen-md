@@ -1,11 +1,11 @@
 ---
 title: Diagnostics
-description: Warnings, errors, and formatDiagnosticLog for hyogen-md.
+description: Warnings, errors, and formatDiagnosticLog for hyogen.md.
 ---
 
 # Diagnostics
 
-hyogen-md reports problems as structured diagnostics. The library **does not** write to `console` automatically — you decide how to log or display them.
+hyogen.md reports problems as structured diagnostics. The library **does not** write to `console` automatically — you decide how to log or display them.
 
 ## Warnings vs errors
 

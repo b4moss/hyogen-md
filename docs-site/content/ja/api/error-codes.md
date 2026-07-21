@@ -1,6 +1,6 @@
 ---
 title: エラーコード
-description: hyogen-md のエラー・警告コード一覧
+description: hyogen.md のエラー・警告コード一覧
 ---
 
 # エラーコード

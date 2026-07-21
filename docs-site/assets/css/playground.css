@@ -11,6 +11,16 @@
   --pg-danger-soft: #f5e0e0;
   --pg-warn: #8a5a12;
   --pg-warn-soft: #f3ead8;
+  --pg-filer-bg: color-mix(in srgb, var(--pg-bg-panel) 88%, white);
+  --pg-out-bg: #d8e0e6;
+  --pg-editor-gutter-bg: #edf2f5;
+  --pg-editor-active-line: rgba(13, 110, 110, 0.08);
+  --pg-hg-directive: #a94444;
+  --pg-hg-mustache: #0b6e4f;
+  --pg-syntax-keyword: #7c3aed;
+  --pg-syntax-string: #0a5f8c;
+  --pg-syntax-number: #9a4d00;
+  --pg-syntax-comment: #64748b;
   --pg-font: 'IBM Plex Sans', 'Helvetica Neue', sans-serif;
   --pg-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --pg-toolbar-h: 2.5rem;
@@ -28,6 +38,16 @@
   --danger-soft: var(--pg-danger-soft);
   --warn: var(--pg-warn);
   --warn-soft: var(--pg-warn-soft);
+  --filer-bg: var(--pg-filer-bg);
+  --out-bg: var(--pg-out-bg);
+  --editor-gutter-bg: var(--pg-editor-gutter-bg);
+  --editor-active-line: var(--pg-editor-active-line);
+  --hg-directive: var(--pg-hg-directive);
+  --hg-mustache: var(--pg-hg-mustache);
+  --syntax-keyword: var(--pg-syntax-keyword);
+  --syntax-string: var(--pg-syntax-string);
+  --syntax-number: var(--pg-syntax-number);
+  --syntax-comment: var(--pg-syntax-comment);
   --font: var(--pg-font);
   --mono: var(--pg-mono);
   --header-h: var(--pg-toolbar-h);
@@ -58,6 +78,16 @@ html[data-theme='dark'] .playground-root {
   --pg-danger-soft: #450a0a;
   --pg-warn: #fcd34d;
   --pg-warn-soft: #422006;
+  --pg-filer-bg: color-mix(in srgb, var(--pg-bg-panel) 90%, black);
+  --pg-out-bg: #1e2c3a;
+  --pg-editor-gutter-bg: #0f1822;
+  --pg-editor-active-line: rgba(94, 234, 212, 0.08);
+  --pg-hg-directive: #fca5a5;
+  --pg-hg-mustache: #6ee7b7;
+  --pg-syntax-keyword: #c4b5fd;
+  --pg-syntax-string: #7dd3fc;
+  --pg-syntax-number: #fdba74;
+  --pg-syntax-comment: #94a3b8;
 
   background:
     radial-gradient(1200px 600px at 10% -10%, #1e293b 0%, transparent 55%),

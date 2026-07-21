@@ -46,6 +46,7 @@ function createState(doc: string) {
           height: "100%",
           fontSize: "13px",
           backgroundColor: "transparent",
+          color: "var(--ink)",
         },
         ".cm-scroller": {
           fontFamily: "var(--mono)",
@@ -53,6 +54,20 @@ function createState(doc: string) {
         },
         ".cm-content": {
           caretColor: "var(--accent)",
+        },
+        ".cm-gutters": {
+          backgroundColor: "var(--editor-gutter-bg)",
+          color: "var(--ink-muted)",
+          borderRight: "1px solid var(--line)",
+        },
+        ".cm-activeLine, .cm-activeLineGutter": {
+          backgroundColor: "var(--editor-active-line)",
+        },
+        ".cm-cursor, .cm-dropCursor": {
+          borderLeftColor: "var(--accent)",
+        },
+        ".cm-selectionBackground, &.cm-focused .cm-selectionBackground, ::selection": {
+          backgroundColor: "color-mix(in srgb, var(--accent) 28%, transparent)",
         },
         "&.cm-focused": {
           outline: "none",

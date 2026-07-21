@@ -1,9 +1,9 @@
 ---
-title: hyogen-md
+title: hyogen.md
 description: Documentation for @b4moss/hyogen-md — a Markdown templating library.
 ---
 
-# hyogen-md
+# hyogen.md
 
 Official documentation for **@b4moss/hyogen-md** — a Markdown-first templating engine.
 
@@ -11,9 +11,13 @@ Write templates in extended Markdown (hyogen.md): YAML front matter, `{{ }}` exp
 
 ## Sections
 
-### [Install](/install)
+### [Quick install](/install)
 
-Install the package and run your first `renderServer` or `renderClient` example.
+Install the package and render a first template.
+
+### [Setup](/setup)
+
+Entry points, client rendering, and SSG.
 
 ### [API reference](/api)
 

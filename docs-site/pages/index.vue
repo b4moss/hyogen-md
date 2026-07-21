@@ -15,6 +15,7 @@ if (!page.value) {
     v-if="page"
     class="docs-content"
   >
+    <HomeHero locale="en" />
     <ContentRenderer :value="page" />
   </article>
 </template>

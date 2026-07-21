@@ -5,7 +5,7 @@ description: @hg と @@ ショートハンドの書き方
 
 # hyogen ブロック
 
-hyogen-md の制御構文は **HTML コメント**内に書きます。Markdown プレビューでは表示されません。
+hyogen.md の制御構文は **HTML コメント**内に書きます。Markdown プレビューでは表示されません。
 
 ## 通常形: @hg … @endhg
 

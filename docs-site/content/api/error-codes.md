@@ -1,6 +1,6 @@
 ---
 title: Error and Warning Codes
-description: Diagnostic codes thrown or returned by hyogen-md.
+description: Diagnostic codes thrown or returned by hyogen.md.
 ---
 
 # Error and Warning Codes

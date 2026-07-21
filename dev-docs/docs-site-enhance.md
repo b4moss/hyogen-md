@@ -59,7 +59,7 @@
 |--------------|--------------|--------------|------|
 | Overview | 概要 | `/` | トップ |
 | Quick install | クイックインストール | `/install` | 現行 `install.md` のインストール節 |
-| Setup | セットアップ | `/install#setup` または `/setup` | 初回レンダリング手順。単独ページに分割する場合は実装時にルート確定 |
+| Setup | セットアップ | `/setup` | 初回レンダリング手順・エントリポイント（Quick install とは別ページ） |
 | API | API | `/api` | 子ページはサイドバーでツリー表示 |
 | Template syntax | テンプレート構文 | `/syntax` | 子ページはサイドバーでツリー表示 |
 | Playground | Playground | `/playground` | 言語非依存ルート（現行維持） |

@@ -8,10 +8,11 @@ import {
 import { markdown, markdownLanguage } from "@codemirror/lang-markdown";
 import { javascriptLanguage } from "@codemirror/lang-javascript";
 import {
-  defaultHighlightStyle,
+  HighlightStyle,
   LRLanguage,
   syntaxHighlighting,
 } from "@codemirror/language";
+import { tags } from "@lezer/highlight";
 import { parseMixed } from "@lezer/common";
 import type { LRParser } from "@lezer/lr";
 import type { Extension } from "@codemirror/state";
@@ -81,19 +82,44 @@ const mustacheHighlight = ViewPlugin.fromClass(
 /** Soft red for `@hg` / `@endhg` / `@@` delimiters only. */
 const hyogenDirectiveTheme = EditorView.baseTheme({
   ".cm-hg-directive": {
-    color: "#c45c5c",
-    backgroundColor: "color-mix(in srgb, #c45c5c 12%, transparent)",
+    color: "var(--hg-directive)",
+    backgroundColor: "color-mix(in srgb, var(--hg-directive) 12%, transparent)",
     borderRadius: "2px",
   },
 });
 
 const mustacheTheme = EditorView.baseTheme({
   ".cm-hg-mustache": {
-    color: "#0b6e4f",
-    backgroundColor: "color-mix(in srgb, #0b6e4f 12%, transparent)",
+    color: "var(--hg-mustache)",
+    backgroundColor: "color-mix(in srgb, var(--hg-mustache) 12%, transparent)",
     borderRadius: "2px",
   },
 });
+
+const themeAwareHighlightStyle = HighlightStyle.define([
+  { tag: tags.keyword, color: "var(--syntax-keyword)" },
+  {
+    tag: [tags.string, tags.special(tags.string), tags.url],
+    color: "var(--syntax-string)",
+  },
+  {
+    tag: [tags.number, tags.bool, tags.null],
+    color: "var(--syntax-number)",
+  },
+  {
+    tag: [tags.comment, tags.lineComment, tags.blockComment],
+    color: "var(--syntax-comment)",
+    fontStyle: "italic",
+  },
+  {
+    tag: [tags.heading, tags.strong],
+    color: "var(--accent)",
+    fontWeight: "600",
+  },
+  { tag: tags.link, color: "var(--syntax-string)", textDecoration: "underline" },
+  { tag: [tags.variableName, tags.propertyName], color: "var(--ink)" },
+  { tag: tags.typeName, color: "var(--syntax-keyword)" },
+]);
 
 /**
  * Markdown + nested JS highlight for fence-outside `@hg`/`@@` regions,
@@ -123,7 +149,7 @@ export function hyogenMarkdown(): Extension {
 
   return [
     markdown({ base: mixedMarkdown }),
-    syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
+    syntaxHighlighting(themeAwareHighlightStyle, { fallback: true }),
     hyogenDirectiveHighlight,
     hyogenDirectiveTheme,
     mustacheHighlight,

@@ -1,9 +1,9 @@
 ---
-title: hyogen-md
+title: hyogen.md
 description: @b4moss/hyogen-md の公式ドキュメント — Markdown 向けテンプレートエンジン
 ---
 
-# hyogen-md
+# hyogen.md
 
 **@b4moss/hyogen-md** の公式ドキュメントです。Markdown をそのままテンプレートとして使えるエンジンです。
 
@@ -11,7 +11,8 @@ description: @b4moss/hyogen-md の公式ドキュメント — Markdown 向け�
 
 ## はじめる
 
-- [インストール](/ja/install) — npm インストールとクイックスタート
+- [クイックインストール](/ja/install) — npm インストールと最短の使い始め
+- [セットアップ](/ja/setup) — エントリポイントと初回レンダリング
 - [Playground](/playground) — ブラウザで構文を試せます
 
 ## API リファレンス

@@ -1,25 +1,5 @@
 <script setup lang="ts">
-const { locale, navPath } = useDocsLocale()
-
-const links = computed(() =>
-  locale.value === 'ja'
-    ? [
-        { to: navPath('/'), label: 'ホーム' },
-        { to: navPath('/install'), label: 'インストール' },
-        { to: navPath('/api'), label: 'API' },
-        { to: navPath('/syntax'), label: '構文' },
-        { to: '/playground', label: 'Playground' },
-        { to: navPath('/changelog'), label: '変更履歴' },
-      ]
-    : [
-        { to: navPath('/'), label: 'Home' },
-        { to: navPath('/install'), label: 'Install' },
-        { to: navPath('/api'), label: 'API' },
-        { to: navPath('/syntax'), label: 'Syntax' },
-        { to: '/playground', label: 'Playground' },
-        { to: navPath('/changelog'), label: 'Changelog' },
-      ],
-)
+const { navPath } = useDocsLocale()
 </script>
 
 <template>
@@ -29,24 +9,29 @@ const links = computed(() =>
         class="site-brand"
         :to="navPath('/')"
       >
-        hyogen-md
+        hyogen.md
       </NuxtLink>
 
       <div class="site-controls">
-        <nav
-          class="site-nav"
-          aria-label="Main"
+        <a
+          class="header-icon-link header-icon-link--npm"
+          href="https://www.npmjs.com/package/@b4moss/hyogen-md"
+          aria-label="npm package"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <NuxtLink
-            v-for="link in links"
-            :key="link.to"
-            :to="link.to"
-          >
-            {{ link.label }}
-          </NuxtLink>
-        </nav>
-        <LanguageSwitcher />
-        <ThemeToggle />
+          npm
+        </a>
+        <a
+          class="header-icon-link"
+          href="https://github.com/b4m-oss/hyogen-md"
+          aria-label="GitHub repository"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GH
+        </a>
+        <HeaderSettingsMenu />
       </div>
     </div>
   </header>
