@@ -123,6 +123,8 @@
 
 [roadmap.md](./roadmap.md) / [playground.md](./playground.md) / [repository.md](./repository.md) / [need_decision.md](./need_decision.md) / [specs/api.md](./specs/api.md)
 
+**docs.8 以降の強化:** [docs-site-enhance.md](./docs-site-enhance.md)
+
 ---
 
 以上
