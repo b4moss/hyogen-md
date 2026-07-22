@@ -6,13 +6,23 @@ const emit = defineEmits<{
 const { locale, navPath } = useDocsLocale()
 const prefix = computed(() => (locale.value === 'ja' ? '/ja' : ''))
 
+// Sort by `_stem` so numbered prefixes (`2.render-server.md`) control order;
+// `_path` stays unprefixed (`/api/render-server`) for links.
 const { data: apiPages } = await useAsyncData(
   () => `sidebar-${locale.value}-api`,
-  () => queryContent(`${prefix.value}/api`).only(['_path', 'title']).sort({ _path: 1 }).find(),
+  () =>
+    queryContent(`${prefix.value}/api`)
+      .only(['_path', 'title', '_stem'])
+      .sort({ _stem: 1, $numeric: true })
+      .find(),
 )
 const { data: syntaxPages } = await useAsyncData(
   () => `sidebar-${locale.value}-syntax`,
-  () => queryContent(`${prefix.value}/syntax`).only(['_path', 'title']).sort({ _path: 1 }).find(),
+  () =>
+    queryContent(`${prefix.value}/syntax`)
+      .only(['_path', 'title', '_stem'])
+      .sort({ _stem: 1, $numeric: true })
+      .find(),
 )
 
 const labels = computed(() =>

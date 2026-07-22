@@ -8,7 +8,31 @@ const appSrc = path.resolve(rootDir, '../app/src')
 export default defineNuxtConfig({
   modules: ['@nuxt/content'],
   content: {
+    // Enable Shiki for fenced blocks (ts / js / markdown / …).
+    // mdc stays off — we only need highlight, not MDC components in content.
+    highlight: {
+      theme: {
+        default: 'github-light',
+        dark: 'github-dark',
+      },
+      langs: [
+        'ts',
+        'typescript',
+        'js',
+        'javascript',
+        'markdown',
+        'md',
+        'bash',
+        'shell',
+        'json',
+        'yaml',
+        'html',
+      ],
+    },
     markdown: {
+      // Keep MDC off: hyogen docs use literal `{{ }}` everywhere, which
+      // conflicts with MDC mustache bindings. Embed examples via
+      // ```hg-example` fences handled by ProsePre instead.
       mdc: false,
     },
   },

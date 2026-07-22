@@ -9,13 +9,6 @@ const slugParts = computed(() => {
 })
 
 const contentPath = computed(() => slugToContentPath(slugParts.value, 'ja'))
-const examplePreset = computed(() => {
-  if (slugParts.value[0] !== 'syntax') return null
-  const preset = slugParts.value[1]
-  return ['expressions', 'hg-blocks', 'includes', 'control-flow'].includes(preset)
-    ? preset
-    : null
-})
 
 const { data: page } = await useAsyncData(
   () => (contentPath.value ? `docs-ja-${contentPath.value}` : 'docs-ja-skip'),
@@ -33,9 +26,9 @@ if (contentPath.value && !page.value) {
     class="docs-content"
   >
     <ContentRenderer :value="page" />
-    <DocsCodeExample
-      v-if="examplePreset"
-      :preset="examplePreset"
+    <DocsAdjacentNav
+      v-if="contentPath"
+      :path="contentPath"
     />
   </article>
 </template>

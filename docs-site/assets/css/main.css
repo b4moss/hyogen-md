@@ -190,18 +190,22 @@ a:hover {
 .header-icon-button {
   display: inline-grid;
   place-items: center;
-  min-width: 2rem;
-  height: 2rem;
-  padding: 0 0.4rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.45rem;
   border: 1px solid var(--border);
   border-radius: 0.4rem;
   background: var(--bg-elevated);
   color: var(--text-muted);
   font: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+}
+
+.header-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
 }
 
 .header-icon-link:hover,
@@ -213,6 +217,32 @@ a:hover {
 
 .header-icon-link--npm {
   color: #cb3837;
+}
+
+.header-settings-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 2.75rem;
+  padding: 0 0.4rem;
+}
+
+.header-settings-button__gear {
+  width: 1.35rem;
+  height: 1.35rem;
+  display: block;
+}
+
+.header-settings-button__chevron {
+  width: 0.85rem;
+  height: 0.85rem;
+  display: block;
+  opacity: 0.85;
+}
+
+.header-settings-button[aria-expanded='true'] .header-settings-button__chevron {
+  transform: rotate(180deg);
 }
 
 .settings-menu {
@@ -320,11 +350,44 @@ a:hover {
   background: var(--code-bg);
 }
 
+/* Shiki dual-theme (`defaultColor: false`): Nuxt Content uses
+   `--shiki-default` / `--shiki-dark` (from theme.default / theme.dark). */
+.docs-content .shiki {
+  background-color: var(--shiki-default-bg, var(--code-bg)) !important;
+}
+
+.docs-content .shiki span {
+  color: var(--shiki-default) !important;
+  background-color: transparent !important;
+  font-style: var(--shiki-default-font-style) !important;
+  font-weight: var(--shiki-default-font-weight) !important;
+  text-decoration: var(--shiki-default-text-decoration) !important;
+}
+
+html[data-theme='dark'] .docs-content .shiki {
+  background-color: var(--shiki-dark-bg, var(--code-bg)) !important;
+}
+
+html[data-theme='dark'] .docs-content .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: transparent !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
 .docs-code-example {
+  --hg-directive: #a94444;
+  --hg-mustache: #0b6e4f;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
   margin: 1.5rem 0;
+}
+
+html[data-theme='dark'] .docs-code-example {
+  --hg-directive: #fca5a5;
+  --hg-mustache: #6ee7b7;
 }
 
 .docs-code-example__pane {
@@ -340,9 +403,140 @@ a:hover {
   text-transform: uppercase;
 }
 
-.docs-code-example pre {
-  height: calc(100% - 1.75rem);
+.docs-code-example__pre {
   margin: 0;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.docs-code-example__pre code {
+  display: block;
+  white-space: pre;
+  word-break: normal;
+  overflow-wrap: normal;
+  min-width: min-content;
+}
+
+.docs-code-example .hljs-section,
+.docs-code-example .hljs-title {
+  color: #0a5f8c;
+  font-weight: 700;
+}
+
+.docs-code-example .hljs-strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.docs-code-example .hljs-emphasis {
+  font-style: italic;
+}
+
+.docs-code-example .hljs-bullet,
+.docs-code-example .hljs-symbol {
+  color: #6b3d7a;
+}
+
+.docs-code-example .hljs-link,
+.docs-code-example .hljs-string {
+  color: #0b6e4f;
+}
+
+.docs-code-example .hljs-quote {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.docs-code-example .hljs-code,
+.docs-code-example .hljs-literal,
+.docs-code-example .hljs-keyword {
+  color: #a16207;
+}
+
+.docs-code-example .hljs-comment {
+  color: var(--text-muted);
+}
+
+.docs-code-example .hljs-hg-mustache {
+  color: var(--hg-mustache);
+  background-color: color-mix(in srgb, var(--hg-mustache) 12%, transparent);
+}
+
+.docs-code-example .hljs-hg-directive {
+  color: var(--hg-directive);
+  background-color: color-mix(in srgb, var(--hg-directive) 12%, transparent);
+  font-weight: 700;
+}
+
+html[data-theme='dark'] .docs-code-example .hljs-section,
+html[data-theme='dark'] .docs-code-example .hljs-title {
+  color: #7dd3fc;
+}
+
+html[data-theme='dark'] .docs-code-example .hljs-bullet,
+html[data-theme='dark'] .docs-code-example .hljs-symbol {
+  color: #d8b4fe;
+}
+
+html[data-theme='dark'] .docs-code-example .hljs-link,
+html[data-theme='dark'] .docs-code-example .hljs-string {
+  color: #6ee7b7;
+}
+
+html[data-theme='dark'] .docs-code-example .hljs-code,
+html[data-theme='dark'] .docs-code-example .hljs-literal,
+html[data-theme='dark'] .docs-code-example .hljs-keyword {
+  color: #fbbf24;
+}
+
+.docs-adjacent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.docs-adjacent__spacer {
+  min-width: 0;
+}
+
+.docs-adjacent__link {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--bg-elevated);
+  color: var(--text);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.docs-adjacent__link:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.docs-adjacent__link--next {
+  text-align: right;
+  justify-self: end;
+  width: 100%;
+}
+
+.docs-adjacent__label {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.docs-adjacent__title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .home-hero {
@@ -372,6 +566,14 @@ a:hover {
 @media (max-width: 720px) {
   .docs-code-example {
     grid-template-columns: 1fr;
+  }
+
+  .docs-adjacent {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-adjacent__link--next {
+    text-align: left;
   }
 }
 

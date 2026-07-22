@@ -17,5 +17,6 @@ if (!page.value) {
   >
     <HomeHero locale="en" />
     <ContentRenderer :value="page" />
+    <DocsAdjacentNav path="/" />
   </article>
 </template>
